@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D 地理信息可视化系统</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.183.2/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.183.2/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <h1>🌍 3D 地理信息可视化系统</h1>
+      <p class="subtitle">交互式全球数据展示平台</p>
+    </header>
+
+    <main class="main-content">
+      <div id="canvas-container" class="canvas-container"></div>
+
+      <aside class="data-panel">
+        <div class="panel">
+          <h3>📊 数据类型</h3>
+          <div class="data-types">
+            <button class="data-btn active" data-type="population">
+              <span class="icon">👥</span>
+              <span>人口分布</span>
+            </button>
+            <button class="data-btn" data-type="gdp">
+              <span class="icon">💰</span>
+              <span>GDP分布</span>
+            </button>
+            <button class="data-btn" data-type="temperature">
+              <span class="icon">🌡️</span>
+              <span>温度分布</span>
+            </button>
+            <button class="data-btn" data-type="internet">
+              <span class="icon">🌐</span>
+              <span>互联网渗透</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>🔍 地区信息</h3>
+          <div class="region-info" id="region-info">
+            <div class="info-placeholder">点击地图上的圆点查看详情</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>📈 统计数据</h3>
+          <div class="stats">
+            <div class="stat-item">
+              <span class="stat-label">可视化模式</span>
+              <span class="stat-value" id="viz-mode">3D柱状</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">数据点数</span>
+              <span class="stat-value" id="data-points">195</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">最大值</span>
+              <span class="stat-value" id="max-value">14.4亿 (中国)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>⚙️ 显示设置</h3>
+          <div class="settings">
+            <div class="setting-row">
+              <label>柱体高度</label>
+              <input type="range" id="bar-height" min="1" max="10" value="3">
+            </div>
+            <div class="setting-row">
+              <label>动画速度</label>
+              <input type="range" id="anim-speed" min="0" max="5" value="2">
+            </div>
+            <div class="setting-row">
+              <label>
+                <input type="checkbox" id="show-labels" checked>
+                显示国家名称
+              </label>
+            </div>
+            <div class="setting-row">
+              <label>
+                <input type="checkbox" id="auto-rotate" checked>
+                自动旋转
+              </label>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>🖱️ 拖拽旋转 | 滚轮缩放 | 点击数据点查看详情</span>
+      <span>数据更新时间: 2024年</span>
+    </footer>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
